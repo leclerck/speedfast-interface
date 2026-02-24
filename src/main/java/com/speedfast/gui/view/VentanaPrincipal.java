@@ -7,9 +7,6 @@ import javax.swing.JPanel;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.List;
-
-import com.speedfast.gui.model.Pedido;
 
 public class VentanaPrincipal extends JFrame {
 
@@ -19,10 +16,10 @@ public class VentanaPrincipal extends JFrame {
     private JButton btnRegistrarPedido;
     private JButton btnListarPedidos;
     private JButton btnEntregarPedido;
-    private List<Pedido> pedidos;
+    private JButton btnRegistrarRepartidor;
+    private JButton btnListarRepartidores;
 
-    public VentanaPrincipal(List<Pedido> pedidos) {
-        this.pedidos = pedidos;
+    public VentanaPrincipal() {
 
         panelPrincipal = new JPanel();
         setContentPane(panelPrincipal);
@@ -35,29 +32,43 @@ public class VentanaPrincipal extends JFrame {
         btnRegistrarPedido = new JButton("Registrar Pedido");
         btnListarPedidos = new JButton("Listar Pedidos");
         btnEntregarPedido = new JButton("Entregar Pedido");
-
+        btnRegistrarRepartidor = new JButton("Registrar Repartidor");
+        btnListarRepartidores = new JButton("Listar Repartidores");
         //agregar los botones al panel
         panelPrincipal.add(btnRegistrarPedido);
         panelPrincipal.add(btnListarPedidos);
         panelPrincipal.add(btnEntregarPedido);
-
+        panelPrincipal.add(btnRegistrarRepartidor);
+        panelPrincipal.add(btnListarRepartidores);
         //agregar el listener a los botones
         btnRegistrarPedido.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new VentanaRegistroPedido(pedidos).setVisible(true);
+                new VentanaRegistroPedido().setVisible(true);
             }
         });
         btnListarPedidos.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new VentanaListaPedidos(pedidos).setVisible(true);
+                new VentanaListaPedidos().setVisible(true);
             }
         });
         btnEntregarPedido.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
             JOptionPane.showMessageDialog(null, "Próximamente...");
+            }
+        });
+        btnRegistrarRepartidor.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new VentanaRegistroRepartidor().setVisible(true);
+            }
+        });
+        btnListarRepartidores.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new VentanaListaRepartidor().setVisible(true);
             }
         });
     }

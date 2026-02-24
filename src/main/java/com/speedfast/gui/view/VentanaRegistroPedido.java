@@ -10,14 +10,13 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.List;
+import java.sql.SQLException;
 
+import com.speedfast.gui.controller.PedidoDAO;
 import com.speedfast.gui.model.Pedido;
 
 public class VentanaRegistroPedido extends JFrame {
 
-    private List<Pedido> pedidos;
-    private JTextField txtIdPedido;
     private JTextField txtDireccion;
     private JComboBox<String> cmbTipo;
     private JButton btnRegistrarPedido;
@@ -25,8 +24,7 @@ public class VentanaRegistroPedido extends JFrame {
     private static final int DEFAULT_WIDTH = 400;
     private static final int DEFAULT_HEIGHT = 200;
 
-    public VentanaRegistroPedido(List<Pedido> pedidos) {
-        this.pedidos = pedidos;
+    public VentanaRegistroPedido() {
         setTitle("Speedfast - Registro de Pedido");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(new Dimension(DEFAULT_WIDTH, DEFAULT_HEIGHT));
@@ -34,8 +32,6 @@ public class VentanaRegistroPedido extends JFrame {
         setLayout(new GridLayout(4, 2));
 
         // crear los componentes
-        add(new JLabel("ID Pedido:"));
-        add(txtIdPedido = new JTextField());
         add(new JLabel("Dirección:"));
         add(txtDireccion = new JTextField());
         add(new JLabel("Tipo:"));
@@ -59,24 +55,25 @@ public class VentanaRegistroPedido extends JFrame {
             JOptionPane.showMessageDialog(this, "Por favor, complete todos los campos.");
             return;
         }
-        agregarPedido(new Pedido(txtIdPedido.getText().trim(), txtDireccion.getText().trim(),
-                cmbTipo.getSelectedItem().toString()));
+        try {
+            PedidoDAO pedidoDAO = new PedidoDAO();
+            pedidoDAO.insertarPedido(new Pedido(txtDireccion.getText().trim(),
+                    cmbTipo.getSelectedItem().toString(), "PENDIENTE"));
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Error al registrar el pedido: " + e.getMessage());
+        }
 
         mostrarMensajeConfirmacion();
-        txtIdPedido.setText("");
         txtDireccion.setText("");
         cmbTipo.setSelectedIndex(-1);
         dispose();
     }
 
     public boolean validarCampos() {
-        return !txtIdPedido.getText().isEmpty() && !txtDireccion.getText().isEmpty()
+        return !txtDireccion.getText().isEmpty()
                 && !cmbTipo.getSelectedItem().toString().isEmpty();
     }
 
-    public void agregarPedido(Pedido pedido) {
-        pedidos.add(pedido);
-    }
 
     public void mostrarMensajeConfirmacion() {
         JOptionPane.showMessageDialog(this, "Pedido agregado correctamente");
