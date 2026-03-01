@@ -1,12 +1,15 @@
 package com.speedfast.gui.model;
 
+/**
+ * Modelo que representa un pedido de envío.
+ */
 public class Pedido {
-    private Integer idPedido;
+    private int idPedido;
     private String direccion;
     private String tipo;
     private String estado;
 
-    public Pedido(Integer idPedido, String direccion, String tipo, String estado) {
+    public Pedido(int idPedido, String direccion, String tipo, String estado) {
         this.idPedido = idPedido;
         this.direccion = direccion;
         this.tipo = tipo;
@@ -19,7 +22,7 @@ public class Pedido {
         this.estado = estado;
     }
 
-    public Integer getIdPedido() {
+    public int getIdPedido() {
         return idPedido;
     }
 
@@ -42,6 +45,9 @@ public class Pedido {
     public Object[] toArray() {
         return new Object[] { getIdPedido(), getDireccion(), getTipo(), getEstado() };
     }
-    
-    
+
+    @Override
+    public String toString() {
+        return "#" + getIdPedido() + " - " + getDireccion();
+    }
 }

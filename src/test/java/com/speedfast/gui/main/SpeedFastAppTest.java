@@ -1,4 +1,4 @@
-package com.speedfast.gui.model;
+package com.speedfast.gui.main;
 
 import org.junit.jupiter.api.Test;
 

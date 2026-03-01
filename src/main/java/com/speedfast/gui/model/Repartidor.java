@@ -1,8 +1,11 @@
 package com.speedfast.gui.model;
 
+/**
+ * Modelo que representa un repartidor.
+ */
 public class Repartidor {
 
-    private int id;
+    private int idRepartidor;
     private String nombre;
 
 
@@ -10,16 +13,14 @@ public class Repartidor {
         this.nombre = nombre;
     }
 
-    public Repartidor(int id, String nombre) {
-        this.id = id;
+    public Repartidor(int idRepartidor, String nombre) {
+        this.idRepartidor = idRepartidor;
         this.nombre = nombre;
     }
-    public int getId() {
-        return id;
+    public int getIdRepartidor() {
+        return idRepartidor;
     }
-    public void setId(int id) {
-        this.id = id;
-    }
+
     public String getNombre() {
         return nombre;
     }
@@ -28,7 +29,11 @@ public class Repartidor {
         this.nombre = nombre;
     }
     public Object[] toArray() {
-        return new Object[] { getId(), getNombre() };
+        return new Object[] { getIdRepartidor(), getNombre() };
     }
 
+    @Override
+    public String toString() {
+        return "#" + idRepartidor + " - " + nombre;
+    }
 }
